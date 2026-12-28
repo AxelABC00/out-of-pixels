@@ -1,35 +1,117 @@
-<!DOCTYPE html>
-<html lang="tr">
+<!doctype html>
+<html lang="tr" data-tr="Out of Pixels: Arrow Puzzle" data-en="Out of Pixels: Arrow Puzzle">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Out of Pixels – Destek / Support</title>
+<title>Out of Pixels: Arrow Puzzle</title>
+<meta name="description" content="Okları kaydır, tahtayı boşalt. Sakin bir bulmaca. En azından ilk başta. / Slide the arrows, clear the board. A calm puzzle. At first.">
+<meta property="og:title" content="Out of Pixels: Arrow Puzzle">
+<meta property="og:image" content="https://axelabc00.github.io/out-of-pixels/assets/og.jpg">
+<meta name="theme-color" content="#5b0f3f">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/caught.webp" as="image">
+<script src="assets/dil.js"></script>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 28px 20px 60px;
-         color: #1B2A4E; background: #F2FAFF; line-height: 1.6; }
-  h1 { font-size: 1.7em; margin-bottom: 0.2em; }
-  h2 { font-size: 1.2em; margin-top: 1.8em; color: #B85200; }
-  hr { border: none; border-top: 2px solid #D3ECFF; margin: 48px 0; }
-  a { color: #2E86FF; }
+@font-face{font-family:Fredoka;src:url(assets/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@property --g1{syntax:"<color>";inherits:true;initial-value:#5b0f3f}@property --g2{syntax:"<color>";inherits:true;initial-value:#f0533a}@property --g3{syntax:"<color>";inherits:true;initial-value:#ffb81f}@property --isin{syntax:"<color>";inherits:true;initial-value:#ffd75e}
+:root{--koyu:#2b0d2b;--krem:#fff4dc;--gece:#120a26;--mor:#b9a5ff;--kan:#ff5d73}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1.125rem/1.6 Fredoka,system-ui,sans-serif;background:var(--gece);color:#e6ddff}
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none!important}
+h1,h2{margin:0;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}p{margin:0;max-width:33em;text-wrap:pretty}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.sahne{position:relative;min-height:min(100svh,980px);overflow:hidden;background:linear-gradient(var(--g1),var(--g2) 34%,var(--g3) 66%);transition:--g1 1.6s,--g2 1.6s,--g3 1.6s,--isin 1.6s;isolation:isolate}
+.sahne::before{content:"";position:absolute;z-index:-1;left:72%;top:62%;width:240vmax;height:240vmax;translate:-50% -50%;background:repeating-conic-gradient(var(--isin) 0 9deg,transparent 9deg 18deg);opacity:.38;mask:radial-gradient(#000,transparent 56%);-webkit-mask:radial-gradient(#000,transparent 56%)}
+.kor .sahne{--g1:#05030d;--g2:#160a2f;--g3:#2a0f3c;--isin:#3b1550}
+.ust{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:16px clamp(20px,5vw,64px);font-weight:600}.ust a{color:#fff;min-height:44px;display:flex;align-items:center}.ust .sag{margin-left:auto;display:flex;gap:6px}
+.ust button{font:600 1rem Fredoka;min-width:44px;min-height:44px;border:0;border-radius:14px;background:#ffffff2e;color:#fff;cursor:pointer}.ust button[aria-pressed=true]{background:#fff;color:var(--koyu)}
+.duzen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:20px;max-width:1240px;margin:0 auto;padding:10px clamp(20px,5vw,64px) 0;align-items:center}
+h1{font-size:clamp(3.4rem,8.4vw,7rem);line-height:.88;color:#fff;-webkit-text-stroke:14px var(--koyu);paint-order:stroke fill;filter:drop-shadow(0 8px 0 #0003)}h1 b{display:block;color:#ffd23c}
+.kor h1 b{color:var(--kan)}
+.soz{margin-top:20px;font-size:1.35rem;line-height:1.4;font-weight:500;color:var(--koyu);min-height:2.8em;max-width:24em}.kor .soz{color:#fff}
+.kor .gunduz,body:not(.kor) .gecesi{display:none!important}
+.tahta{position:relative;width:min(400px,100%);aspect-ratio:1;margin:18px 0 34px;border-radius:26px;background:#2b0d2b;padding:0;box-shadow:0 10px 0 #1b071b,0 26px 40px #2b0d2b66;overflow:hidden}
+.tahta::before{content:"";position:absolute;inset:3%;border-radius:18px;background:repeating-conic-gradient(#4a2148 0 25%,#54284f 0 50%) 0 0/40% 40%}
+.ok{position:absolute;border:0;border-radius:16px;cursor:pointer;color:#5a2a10;display:grid;place-items:center;background:linear-gradient(#ffdc6b,#ffae2b);box-shadow:inset 0 3px 0 #fff3b8,inset 0 -6px 0 #d47f14;transition:transform .42s cubic-bezier(.6,0,.9,.5),opacity .42s}
+.ok.k1{background:linear-gradient(#ff8b9e,#ee4a6b);box-shadow:inset 0 3px 0 #ffd0d8,inset 0 -6px 0 #b92348;color:#5b0a20}.ok.k2{background:linear-gradient(#8fe3ff,#35a9ec);box-shadow:inset 0 3px 0 #dff7ff,inset 0 -6px 0 #1b76b4;color:#073a5e}.ok.k3{background:linear-gradient(#b6f08a,#5cc24a);box-shadow:inset 0 3px 0 #e7ffd2,inset 0 -6px 0 #35872a;color:#123f0d}
+.ok svg{width:34px;height:34px}.ok.hayir{animation:hayir .3s}@keyframes hayir{25%{translate:-5px}50%{translate:5px}75%{translate:-3px}}
+.son{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;font-size:1.5rem;font-weight:600;line-height:1.3;color:#fff;opacity:0;pointer-events:none;transition:opacity 1s .7s}.kor .son{opacity:1;pointer-events:auto}
+.dugme{font:600 1.1rem Fredoka;padding:.7rem 1.4rem;min-height:48px;border:0;border-radius:16px;background:var(--kan);color:#2a0410;cursor:pointer;text-decoration:none;display:inline-block}
+.karakter{position:relative;align-self:start;justify-self:center;width:min(470px,100%);aspect-ratio:620/1033;margin-top:-126px}
+.karakter img{position:absolute;inset:0;width:100%;height:100%}.karakter .kap{opacity:0}.kor .karakter .dur{opacity:0;transition:opacity .12s .55s}.kor .karakter .kap{opacity:1;transition:opacity .12s .55s;animation:cek 3.4s .6s ease-in-out infinite alternate}
+body:not(.kor) .karakter .dur{animation:bekle 3s ease-in-out infinite alternate}@keyframes bekle{to{transform:translateY(8px)}}@keyframes cek{to{transform:translateY(-16px) rotate(.6deg)}}
+.oyku{padding:clamp(80px,12vw,150px) clamp(20px,6vw,80px);max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,7vw,100px);align-items:center}
+.oyku h2{font-size:clamp(2.4rem,6vw,4.4rem);color:var(--kan)}.oyku p{margin-top:1.1rem;font-size:1.22rem}.oyku .tel{width:min(300px,72vw);justify-self:center;border-radius:34px;box-shadow:0 0 90px #7b4dff55}
+img{height:auto}.tel{display:block;border-radius:30px}
+.dunya{background:linear-gradient(#ffb25a,#ff7f8f);color:var(--koyu);padding:clamp(72px,10vw,120px) 0}
+.dunya>div:first-child{max-width:1160px;margin:0 auto;padding:0 clamp(20px,6vw,80px)}.dunya h2{font-size:clamp(2.1rem,5vw,3.6rem)}.dunya p{margin-top:14px;font-size:1.2rem}
+.serit{display:flex;gap:24px;margin-top:40px;padding:0 max(20px,calc((100vw - 1000px)/2)) 24px;overflow-x:auto;scroll-snap-type:x proximity}.serit img{flex:none;width:min(260px,62vw);scroll-snap-align:center;border:6px solid #fff;box-shadow:0 18px 34px #7a1f3c44}
+.destek{background:var(--krem);color:var(--koyu);padding:clamp(72px,10vw,120px) clamp(20px,6vw,80px)}.destek>div{max-width:820px;margin:0 auto}.destek h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.destek a{color:#a02a12;font-weight:600}details{border-bottom:2px solid #e7cf9f;padding:6px 0}summary{cursor:pointer;font-weight:600;font-size:1.2rem;padding:12px 0;min-height:44px}details p{padding:0 0 16px}
+footer{padding:40px clamp(20px,6vw,80px);font-size:1rem}footer p{max-width:none}footer a{color:#fff}
+@media(max-width:820px){.duzen{grid-template-columns:1fr}.karakter{order:-1;width:min(200px,49vw);margin:-112px 0 -6px auto;}.duzen>div:first-child{margin-top:-158px}.oyku{grid-template-columns:1fr}h1{-webkit-text-stroke-width:10px}.sahne{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<h1>Out of Pixels: Arrow Puzzle – Destek</h1>
-<p>Bir sorun mu yaşadın, bir fikrin mi var? Bize yaz: <a href="mailto:cetinkayaalperenberkee@gmail.com">cetinkayaalperenberkee@gmail.com</a></p>
-<h2>Sık sorulanlar</h2>
-<p><b>Reklamları nasıl kaldırırım?</b> Ana ekranda dişli simgesine (Ayarlar) dokun ve "Reklamları kaldır"ı seç. Tek seferlik alımdır; bölüm aralarındaki reklamlar kapanır, isteğe bağlı ödüllü videolar kalır.</p>
-<p><b>Telefonumu değiştirdim, alımım nerede?</b> Ayarlar'da "Satın alımları geri yükle"ye dokun.</p>
-<p><b>Ani korkuları kapatabilir miyim?</b> Evet: Ayarlar &gt; Ani korkular.</p>
-<p><b>İlerlemem kayboldu.</b> İlerleme yalnızca cihazında saklanır; oyunu silmek onu da siler.</p>
-<p><a href="privacy/">Gizlilik Politikası</a></p>
-<hr>
-<h1>Out of Pixels: Arrow Puzzle – Support</h1>
-<p>Having trouble or have an idea? Write to us: <a href="mailto:cetinkayaalperenberkee@gmail.com">cetinkayaalperenberkee@gmail.com</a></p>
-<h2>FAQ</h2>
-<p><b>How do I remove ads?</b> Tap the gear (Settings) on the home screen and choose "Remove ads". It is a one-time purchase; ads between levels stop, optional rewarded videos stay.</p>
-<p><b>I changed phones, where is my purchase?</b> Tap "Restore purchases" in Settings.</p>
-<p><b>Can I turn off the jump scares?</b> Yes: Settings &gt; Sudden scares.</p>
-<p><b>My progress is gone.</b> Progress is stored only on your device; deleting the game deletes it.</p>
-<p><a href="privacy/">Privacy Policy</a></p>
+<div class="sahne">
+  <nav class="ust"><a href="#destek"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="privacy/"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a><div class="sag"><button type="button" data-dil="tr" aria-label="Türkçe">TR</button><button type="button" data-dil="en" aria-label="English">EN</button></div></nav>
+  <div class="duzen">
+    <div>
+      <h1>Out of <b>Pixels</b></h1>
+      <div class="soz" aria-live="polite">
+        <p class="gunduz"><span lang="tr">Okları kaydır, tahtayı boşalt. Sakin, tatlı bir bulmaca. Dene.</span><span lang="en">Slide the arrows, clear the board. A calm, sweet puzzle. Try it.</span></p>
+        <p class="gecesi"><span lang="tr">En azından ilk başta öyleydi.</span><span lang="en">At least it was, at first.</span></p>
+      </div>
+      <div class="tahta" id="tahta"><div class="son" inert><span><span lang="tr">Biri seni izliyor.</span><span lang="en">Someone is watching.</span></span><a class="dugme" href="#oyku"><span lang="tr">14 Aralık 1998</span><span lang="en">14 December 1998</span></a><button class="dugme" id="bastan" type="button" style="background:#ffffff26;color:#fff"><span lang="tr">Baştan oyna</span><span lang="en">Play again</span></button></div></div>
+    </div>
+    <div class="karakter" aria-hidden="true"><img class="dur" src="assets/standing.webp" alt="" width="620" height="1033"><img class="kap" src="assets/caught.webp" alt="" width="620" height="1033"></div>
+  </div>
+</div>
+<main>
+  <section class="oyku" id="oyku">
+    <div><h2><span lang="tr">14 Aralık 1998</span><span lang="en">14 December 1998</span></h2>
+    <p lang="tr">O gece Kerem, ateşi varken evden kaçtı. Donmuş göletin karşısındaki atari salonunda, adı olmayan bir makine açıktı.</p><p lang="tr">Kerem eve hiç dönmedi. Bölümleri geçtikçe onun anılarını açarsın. Bir noktada fark edersin: o makine şimdi senin telefonunda.</p>
+    <p lang="en">That night Kerem ran out of the house with a fever. In the arcade across the frozen pond, a machine with no name was switched on.</p><p lang="en">Kerem never came home. As you clear levels, you open his memories. At some point you notice: that machine is now your phone.</p></div>
+    <img class="tel" data-src="ani" data-tr="Hasarlı bir anı kaydı: Biri beni duyuyor mu?" data-en="A damaged memory: Can anyone hear me?" src="assets/ani-tr.webp" alt="" width="560" height="1202" loading="lazy">
+  </section>
+  <section class="dunya">
+    <div><h2><span lang="tr">200 bölüm, 10 dünya</span><span lang="en">200 levels, 10 worlds</span></h2><p><span lang="tr">Şeker Diyarı'ndan Uzay Çağı'na, her dünyada yeni bir numara: bombalar, kapılar, portallar. İnternetsiz de oynanır.</span><span lang="en">From sugary sweets to the Space Age, every world has a new trick: bombs, doors, portals. It works offline too.</span></p></div>
+    <div class="serit" tabindex="0" role="region" aria-label="Ekran görüntüleri / Screenshots"><img class="tel" data-src="harita" data-tr="Büyülü Orman bölüm haritası" data-en="Enchanted Forest level map" src="assets/harita-tr.webp" alt="" width="560" height="1202" loading="lazy"><img class="tel" data-src="oyun" data-tr="Bombalı bir ok bulmacası" data-en="An arrow puzzle with a bomb" src="assets/oyun-tr.webp" alt="" width="560" height="1202" loading="lazy"><img class="tel" data-src="fisilti" data-tr="Oyun oyuncuya sesleniyor" data-en="The game speaks to the player" src="assets/fisilti-tr.webp" alt="" width="560" height="1202" loading="lazy"><img class="tel" data-src="anilar" data-tr="Anılar listesi" data-en="List of memories" src="assets/anilar-tr.webp" alt="" width="560" height="1202" loading="lazy"></div>
+  </section>
+  <section class="destek" id="destek"><div>
+    <div lang="tr"><h2>Destek</h2><p style="margin:14px 0 22px">Bir sorun mu yaşadın, bir fikrin mi var? Yaz: <a href="mailto:cetinkayaalperenberkee@gmail.com">cetinkayaalperenberkee@gmail.com</a></p>
+      <details><summary>Reklamları nasıl kaldırırım?</summary><p>Ana ekranda dişli simgesine (Ayarlar) dokun ve "Reklamları kaldır"ı seç. Tek seferlik alımdır; bölüm aralarındaki reklamlar kapanır, isteğe bağlı ödüllü videolar kalır.</p></details>
+      <details><summary>Telefonumu değiştirdim, alımım nerede?</summary><p>Ayarlar'da "Satın alımları geri yükle"ye dokun.</p></details>
+      <details><summary>Ani korkuları kapatabilir miyim?</summary><p>Evet: Ayarlar &gt; Ani korkular.</p></details>
+      <details><summary>İlerlemem kayboldu.</summary><p>İlerleme yalnızca cihazında saklanır; oyunu silmek onu da siler.</p></details></div>
+    <div lang="en"><h2>Support</h2><p style="margin:14px 0 22px">Having trouble or have an idea? Write to us: <a href="mailto:cetinkayaalperenberkee@gmail.com">cetinkayaalperenberkee@gmail.com</a></p>
+      <details><summary>How do I remove ads?</summary><p>Tap the gear (Settings) on the home screen and choose "Remove ads". It is a one-time purchase; ads between levels stop, optional rewarded videos stay.</p></details>
+      <details><summary>I changed phones, where is my purchase?</summary><p>Tap "Restore purchases" in Settings.</p></details>
+      <details><summary>Can I turn off the jump scares?</summary><p>Yes: Settings &gt; Sudden scares.</p></details>
+      <details><summary>My progress is gone.</summary><p>Progress is stored only on your device; deleting the game deletes it.</p></details></div>
+  </div></section>
+</main>
+<footer><p><a href="privacy/">Gizlilik Politikası / Privacy Policy</a> · <a href="https://axelabc00.github.io/">Durdanın Tarlaları</a> · <a href="https://axelabc00.github.io/taskule-site/">TAŞKULE</a> · <a href="https://github.com/AxelABC00">Alperen Berke Çetinkaya</a></p></footer>
+<script>
+(()=>{
+// x, y, en, boy, yön (r l u d); 5x5 tahta
+const B=[[0,0,2,1,'l'],[2,0,1,2,'d'],[3,0,2,1,'l'],[0,1,1,2,'u'],[1,1,1,1,'u'],[3,1,1,2,'d'],[4,1,1,2,'u'],[1,2,2,1,'l'],[0,3,2,1,'r'],[2,3,1,2,'d'],[3,3,2,1,'r'],[0,4,2,1,'r'],[3,4,2,1,'r']];
+const V={r:[1,0,90],l:[-1,0,-90],u:[0,-1,0],d:[0,1,180]},AD={r:['Sağ ok','Right arrow'],l:['Sol ok','Left arrow'],u:['Yukarı ok','Up arrow'],d:['Aşağı ok','Down arrow']};
+const T=document.getElementById('tahta'),son=T.querySelector('.son');let kalan=[];
+const bos=(b,o)=>{const[dx,dy]=V[b[4]];for(let i=0;i<b[2];i++)for(let j=0;j<b[3];j++){let x=b[0]+i+dx,y=b[1]+j+dy;while(x>=0&&y>=0&&x<5&&y<5){if(o.some(c=>c!==b&&x>=c[0]&&x<c[0]+c[2]&&y>=c[1]&&y<c[1]+c[3]))return false;x+=dx;y+=dy}}return true};
+window.cozulur=()=>{let o=[...B],n=1;while(n){n=o.length;o=o.filter(b=>!bos(b,o));n-=o.length}return o.length===0};
+function kur(){document.body.classList.remove('kor');son.inert=true;T.querySelectorAll('.ok').forEach(e=>e.remove());kalan=[...B];const en=document.documentElement.lang==='en'?1:0;
+  B.forEach((b,i)=>{const e=document.createElement('button');e.type='button';e.className='ok k'+i%4;e.setAttribute('aria-label',AD[b[4]][en]);const p=v=>4+v*18.4;
+    e.style.cssText=`left:${p(b[0])+.6}%;top:${p(b[1])+.6}%;width:${b[2]*18.4-1.2}%;height:${b[3]*18.4-1.2}%`;
+    e.innerHTML=`<svg viewBox="0 0 24 24" style="rotate:${V[b[4]][2]}deg" aria-hidden="true"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="currentColor"/></svg>`;
+    e.onclick=()=>{if(!kalan.includes(b))return;if(!bos(b,kalan)){e.classList.remove('hayir');void e.offsetWidth;e.classList.add('hayir');return}
+      kalan=kalan.filter(c=>c!==b);const[dx,dy]=V[b[4]],w=T.clientWidth;e.style.transform=`translate(${dx*w}px,${dy*w}px)`;e.style.opacity=0;e.disabled=true;
+      if(!kalan.length)setTimeout(()=>{document.body.classList.add('kor');son.inert=false},500)};
+    T.append(e)})}
+document.getElementById('bastan').onclick=kur;kur();
+})();
+</script>
 </body>
 </html>
